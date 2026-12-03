@@ -38,5 +38,8 @@
         <br>
         <button type="submit">Masuk</button>
     </form>
+        <hr>
+        <p>Peserta PKL?</p>
+        <a href="{{ route('auth.google') }}">Masuk dengan Google</a>
 </body>
 </html>
