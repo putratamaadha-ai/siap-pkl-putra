@@ -1,7 +1,12 @@
 <?php
 
+use App\Http\Controllers\AdminPendaftaranController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\InternalAuthController;
+use App\Http\Controllers\PesertaAnggotaKelompokController;
+use App\Http\Controllers\PesertaBerkasController;
+use App\Http\Controllers\PesertaPendaftaranController;
+use App\Models\Pendaftaran;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,14 +21,40 @@ Route::post('/logout', [InternalAuthController::class, 'logout'])->middleware('a
 
 Route::middleware(['auth', 'role:peserta'])->group(function () {
     Route::get('/peserta/dashboard', function () {
-        return view('dashboards.peserta');
+        $user = auth()->user();
+        $pendaftaran = Pendaftaran::with(['bidang', 'anggotaKelompoks', 'berkasPendaftarans'])
+            ->where('user_id', $user->id)
+            ->latest()
+            ->first();
+
+        return view('dashboards.peserta', [
+            'title' => 'Dashboard Peserta',
+            'user' => $user,
+            'pendaftaran' => $pendaftaran,
+        ]);
     })->name('peserta.dashboard');
+
+    Route::get('/peserta/pendaftaran/create', [PesertaPendaftaranController::class, 'create'])
+        ->name('peserta.pendaftaran.create');
+    Route::post('/peserta/pendaftaran', [PesertaPendaftaranController::class, 'store'])
+        ->name('peserta.pendaftaran.store');
+
+    Route::post('/peserta/berkas', [PesertaBerkasController::class, 'store'])
+        ->name('peserta.berkas.store');
+
+    Route::post('/peserta/anggota-kelompok', [PesertaAnggotaKelompokController::class, 'store'])
+        ->name('peserta.anggota.store');
+    Route::delete('/peserta/anggota-kelompok/{anggotaKelompok}', [PesertaAnggotaKelompokController::class, 'destroy'])
+        ->name('peserta.anggota.destroy');
 });
 
 Route::middleware(['auth', 'role:admin_instansi'])->group(function () {
-    Route::get('/admin/dashboard', function () {
-        return view('dashboards.admin');
-    })->name('admin.dashboard');
+    Route::get('/admin/dashboard', [AdminPendaftaranController::class, 'index'])
+        ->name('admin.dashboard');
+    Route::patch('/admin/pendaftaran/{pendaftaran}/status', [AdminPendaftaranController::class, 'updateStatus'])
+        ->name('admin.pendaftaran.status');
+    Route::patch('/admin/berkas/{berkas}/verifikasi', [AdminPendaftaranController::class, 'verifyBerkas'])
+        ->name('admin.berkas.verifikasi');
 });
 
 Route::middleware(['auth', 'role:super_admin'])->group(function () {
