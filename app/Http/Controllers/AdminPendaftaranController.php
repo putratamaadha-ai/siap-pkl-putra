@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuditLog;
 use App\Models\BerkasPendaftaran;
 use App\Models\Pendaftaran;
 use Illuminate\Http\RedirectResponse;
@@ -18,10 +19,16 @@ class AdminPendaftaranController extends Controller
             ->latest()
             ->get();
 
+        $auditLogs = AuditLog::with('user')
+            ->latest()
+            ->limit(20)
+            ->get();
+
         return view('dashboards.admin', [
             'title' => 'Dashboard Admin Instansi',
             'user' => $user,
             'pendaftarans' => $pendaftarans,
+            'auditLogs' => $auditLogs,
         ]);
     }
 
@@ -40,8 +47,19 @@ class AdminPendaftaranController extends Controller
             'catatan_admin' => $validated['catatan_admin'] ?? null,
         ]);
 
+        $namaPeserta = $pendaftaran->user->name ?? 'Peserta #' . $pendaftaran->user_id;
+        $catatan = $validated['catatan_admin'] ? " | Catatan: {$validated['catatan_admin']}" : '';
+
+        AuditLog::create([
+            'user_id' => $request->user()?->id,
+            'peran' => $request->user()?->role,
+            'aktivitas' => 'Update Status Pendaftaran',
+            'keterangan' => "Mengubah status pendaftaran {$namaPeserta} menjadi {$validated['status']}{$catatan}",
+            'ip_address' => $request->ip(),
+        ]);
+
         return redirect()->route('admin.dashboard')
-            ->with('success', "Status pendaftaran {$pendaftaran->user->name} diperbarui menjadi {$validated['status']}.");
+            ->with('success', "Status pendaftaran {$namaPeserta} diperbarui menjadi {$validated['status']}.");
     }
 
     public function verifyBerkas(Request $request, BerkasPendaftaran $berkas): RedirectResponse
@@ -57,6 +75,17 @@ class AdminPendaftaranController extends Controller
         $berkas->update([
             'status_verifikasi' => $validated['status_verifikasi'],
             'catatan_berkas' => $validated['catatan_berkas'] ?? null,
+        ]);
+
+        $namaPeserta = $berkas->pendaftaran?->user?->name ?? 'Peserta';
+        $catatan = $validated['catatan_berkas'] ? " | Catatan: {$validated['catatan_berkas']}" : '';
+
+        AuditLog::create([
+            'user_id' => $request->user()?->id,
+            'peran' => $request->user()?->role,
+            'aktivitas' => 'Verifikasi Berkas Pendaftaran',
+            'keterangan' => "Menandai berkas \"{$berkas->nama_berkas}\" milik {$namaPeserta} sebagai {$validated['status_verifikasi']}{$catatan}",
+            'ip_address' => $request->ip(),
         ]);
 
         return redirect()->route('admin.dashboard')

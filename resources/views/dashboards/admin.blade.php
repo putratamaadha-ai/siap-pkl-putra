@@ -211,6 +211,38 @@
                 Belum ada data pendaftaran PKL yang masuk.
             </div>
         @endforelse
+
+        <div class="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
+            <div>
+                <h2 class="text-lg font-semibold text-slate-900">Riwayat Aktivitas Terbaru</h2>
+                <p class="text-sm text-slate-600 mt-0.5">Catatan otomatis verifikasi berkas dan perubahan status pendaftaran.</p>
+            </div>
+
+            @if ($auditLogs->isNotEmpty())
+                <div class="divide-y divide-slate-200 border-t border-slate-200">
+                    @foreach ($auditLogs as $log)
+                        <div class="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+                            <div class="space-y-0.5">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-semibold text-slate-900">{{ $log->aktivitas }}</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">
+                                        {{ $log->user->name ?? 'Sistem' }} ({{ $log->peran ?? '-' }})
+                                    </span>
+                                </div>
+                                <p class="text-slate-600">{{ $log->keterangan }}</p>
+                            </div>
+                            <span class="text-slate-400 shrink-0">
+                                {{ $log->created_at?->format('d M Y H:i') }}
+                            </span>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <p class="text-xs text-slate-500 border-t border-slate-200 pt-4">
+                    Belum ada riwayat aktivitas yang tercatat.
+                </p>
+            @endif
+        </div>
     </main>
 </body>
 </html>
