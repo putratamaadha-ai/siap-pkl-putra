@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\InternalAuthController;
 use App\Http\Controllers\PesertaAnggotaKelompokController;
 use App\Http\Controllers\PesertaBerkasController;
 use App\Http\Controllers\PesertaPendaftaranController;
+use App\Http\Controllers\SuperAdminBidangController;
 use App\Models\Pendaftaran;
 use Illuminate\Support\Facades\Route;
 
@@ -58,7 +59,12 @@ Route::middleware(['auth', 'role:admin_instansi'])->group(function () {
 });
 
 Route::middleware(['auth', 'role:super_admin'])->group(function () {
-    Route::get('/super-admin/dashboard', function () {
-        return view('dashboards.super-admin');
-    })->name('super-admin.dashboard');
+    Route::get('/super-admin/dashboard', [SuperAdminBidangController::class, 'index'])
+        ->name('super-admin.dashboard');
+    Route::post('/super-admin/bidang', [SuperAdminBidangController::class, 'store'])
+        ->name('super-admin.bidang.store');
+    Route::patch('/super-admin/bidang/{bidang}', [SuperAdminBidangController::class, 'update'])
+        ->name('super-admin.bidang.update');
+    Route::delete('/super-admin/bidang/{bidang}', [SuperAdminBidangController::class, 'destroy'])
+        ->name('super-admin.bidang.destroy');
 });
