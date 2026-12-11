@@ -1,58 +1,255 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIAP PKL
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web **SIAP PKL** untuk mendukung proses pengajuan Praktik Kerja Lapangan (PKL) di **Dinas Perumahan dan Kawasan Permukiman (Disperkim) Kota Samarinda**. Aplikasi ini menyediakan alur pendaftaran peserta, pengelolaan bidang dan kuota, pemeriksaan berkas, serta pemantauan status pengajuan berdasarkan hak akses pengguna.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Peserta
+- Masuk menggunakan akun Google.
+- Melihat dashboard dan status pengajuan PKL.
+- Mengisi dan memperbarui data pengajuan, termasuk asal sekolah/kampus, jurusan, nomor HP, bidang tujuan, serta periode PKL.
+- Menambahkan, memperbarui, dan menghapus anggota kelompok.
+- Mengunggah, memperbarui, dan menghapus berkas persyaratan selama pengajuan masih dapat diubah.
+- Melihat hasil pemeriksaan berkas dan status pengajuan.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Admin Instansi
+- Melihat daftar pengajuan peserta dan ringkasan status pengajuan.
+- Memeriksa berkas peserta dan memberikan status verifikasi.
+- Mengubah status pengajuan menjadi menunggu, diterima, atau ditolak.
+- Memindahkan pengajuan ke bidang lain sesuai ketersediaan kuota.
+- Melihat informasi bidang dan penggunaan kuota.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Super Admin
+- Melihat ringkasan data bidang dan pendaftaran.
+- Mengelola akun internal dan peran pengguna.
+- Menambah, mengubah, dan menghapus bidang PKL.
+- Mengatur kuota serta status aktif bidang.
+- Melihat riwayat aktivitas/audit log yang tersedia pada dashboard.
 
-## Learning Laravel
+## Hak Akses Pengguna
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Peran | Hak akses utama |
+|---|---|
+| `peserta` | Mengelola pengajuan PKL miliknya, anggota kelompok, dan berkas persyaratan. |
+| `admin_instansi` | Memeriksa pengajuan, memverifikasi berkas, mengubah status, dan mengelola penempatan bidang melalui dashboard admin. |
+| `super_admin` | Mengelola akun internal, bidang PKL, kuota, serta melakukan fungsi administrasi pengajuan yang diberikan aplikasi. |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Akses halaman dibatasi menggunakan middleware `role` dan status akun aktif (`is_active`).
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Teknologi
 
-## Agentic Development
+- **PHP** ^8.3
+- **Laravel** ^13.17
+- **Laravel Socialite** ^5.33 untuk autentikasi Google
+- **SQLite** sebagai konfigurasi database bawaan pada `.env.example` (dapat disesuaikan)
+- **Vite** untuk proses aset frontend
+- **Tailwind CSS** ^4
+- **Node.js dan npm** untuk dependensi frontend
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Persyaratan
+
+Pastikan perangkat sudah memiliki:
+
+- PHP 8.3 atau versi yang sesuai dengan persyaratan project.
+- Composer.
+- Node.js dan npm.
+- Ekstensi PHP yang dibutuhkan Laravel dan driver database yang dipilih.
+
+## Instalasi dan Menjalankan Project
+
+### 1. Clone repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <URL-REPOSITORY>
+cd siap-pkl
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Jika project diperoleh dalam bentuk ZIP, ekstrak ZIP lalu buka terminal pada folder project.
 
-## Contributing
+### 2. Instal dependensi PHP
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+```
 
-## Code of Conduct
+### 3. Siapkan file environment
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Salin `.env.example` menjadi `.env`.
 
-## Security Vulnerabilities
+Windows PowerShell:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+Copy-Item .env.example .env
+```
 
-## License
+Linux/macOS:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+cp .env.example .env
+```
+
+### 4. Atur database
+
+Konfigurasi bawaan `.env.example` menggunakan SQLite (`DB_CONNECTION=sqlite`). Buat file database jika belum tersedia:
+
+Windows PowerShell:
+
+```powershell
+New-Item -ItemType File -Force database/database.sqlite
+```
+
+Linux/macOS:
+
+```bash
+touch database/database.sqlite
+```
+
+Jika menggunakan MySQL atau database lain, ubah konfigurasi `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` pada `.env` sesuai pengaturan database lokal.
+
+### 5. Buat application key
+
+```bash
+php artisan key:generate
+```
+
+### 6. Jalankan migration dan seeder
+
+```bash
+php artisan migrate --seed
+```
+
+Seeder bawaan membuat dua akun internal awal berikut. **Ganti password setelah login pertama dan jangan gunakan kredensial contoh ini pada server publik.**
+
+| Peran | Username | Password awal |
+|---|---|---|
+| Super Admin | `superadmin` | `password123` |
+| Admin Instansi | `admin` | `password123` |
+
+### 7. Buat symbolic link untuk berkas unggahan
+
+```bash
+php artisan storage:link
+```
+
+Berkas pendaftaran disimpan pada disk `public` di direktori `storage/app/public/berkas-pendaftaran`.
+
+### 8. Instal dependensi frontend dan build aset
+
+```bash
+npm install
+npm run build
+```
+
+### 9. Jalankan aplikasi
+
+```bash
+php artisan serve
+```
+
+Buka alamat berikut pada browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+Untuk pengembangan frontend, jalankan Vite pada terminal terpisah:
+
+```bash
+npm run dev
+```
+
+## Konfigurasi Login Google
+
+Fitur login peserta menggunakan Google OAuth melalui Laravel Socialite. Untuk mengaktifkannya:
+
+1. Siapkan OAuth Client ID dan Client Secret dari Google Cloud Console.
+2. Tambahkan konfigurasi berikut ke file `.env`:
+
+```env
+GOOGLE_CLIENT_ID=isi_client_id
+GOOGLE_CLIENT_SECRET=isi_client_secret
+GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/auth/google/callback
+```
+
+3. Pastikan alamat callback yang didaftarkan di Google Cloud Console sama dengan `GOOGLE_REDIRECT_URI`.
+4. Bersihkan cache konfigurasi setelah mengubah `.env`:
+
+```bash
+php artisan config:clear
+```
+
+Akun Google yang belum terdaftar akan dibuat sebagai pengguna dengan peran `peserta` oleh alur callback aplikasi. Pastikan konfigurasi OAuth dan kebijakan akun disesuaikan sebelum aplikasi dipublikasikan.
+
+## Struktur Direktori Penting
+
+```text
+siap-pkl/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/       # Logika autentikasi, peserta, admin, dan super admin
+│   │   └── Middleware/        # Pemeriksaan hak akses berdasarkan peran
+│   └── Models/                # Model User, Pendaftaran, Bidang, Berkas, dan lainnya
+├── bootstrap/                 # Bootstrap aplikasi dan pendaftaran middleware
+├── config/                    # Konfigurasi aplikasi dan layanan pihak ketiga
+├── database/
+│   ├── migrations/            # Struktur tabel database
+│   └── seeders/               # Data awal aplikasi
+├── public/                    # Entry point dan aset publik
+├── resources/
+│   ├── css/                   # Sumber stylesheet
+│   ├── js/                    # Sumber JavaScript
+│   └── views/                 # Tampilan Blade
+├── routes/
+│   └── web.php                # Definisi route aplikasi
+├── storage/                   # Penyimpanan file dan log aplikasi
+├── .env.example               # Contoh konfigurasi environment
+├── artisan
+├── composer.json
+└── package.json
+```
+
+## Tabel Database Utama
+
+| Tabel | Keterangan |
+|---|---|
+| `users` | Data akun, username/email, peran, dan status aktif. |
+| `bidangs` | Data bidang PKL, deskripsi, kuota, dan status aktif. |
+| `pendaftarans` | Data pengajuan PKL peserta dan status pengajuan. |
+| `anggota_kelompoks` | Data anggota kelompok pada pengajuan peserta. |
+| `berkas_pendaftarans` | Data file persyaratan dan status verifikasinya. |
+| `admin_histories` | Riwayat tindakan administrasi akun. |
+| `audit_logs` | Catatan aktivitas pengguna pada aplikasi. |
+
+## Perintah Artisan yang Berguna
+
+```bash
+# Melihat daftar route
+php artisan route:list
+
+# Menjalankan migration
+php artisan migrate
+
+# Menjalankan seeder
+php artisan db:seed
+
+# Menghapus cache konfigurasi
+php artisan config:clear
+
+# Menghapus cache aplikasi
+php artisan cache:clear
+```
+
+> **Perhatian:** `php artisan migrate:fresh --seed` akan menghapus seluruh tabel beserta data yang ada, lalu membuat ulang database. Gunakan hanya pada lingkungan pengembangan jika memang ingin mengulang database dari awal.
+
+## Catatan Keamanan
+
+- Jangan mengunggah file `.env` ke repository publik.
+- Jangan membagikan `APP_KEY`, kredensial database, Google Client Secret, atau password akun.
+- Pastikan `.env` tercantum dalam `.gitignore`.
+- Ganti password akun bawaan secepatnya dan gunakan akun dengan hak akses seperlunya.
+- Atur `APP_DEBUG=false` pada lingkungan produksi.
+- Pastikan direktori penyimpanan berkas dan izin akses server dikonfigurasi dengan benar.
+
+## Status Pengembangan
+
+README ini disusun berdasarkan struktur kode, route, model, migration, seeder, dan konfigurasi yang terdapat pada arsip project yang diperiksa. Fitur yang dijelaskan adalah fitur yang tampak dari implementasi saat pemeriksaan; README ini bukan pernyataan bahwa seluruh skenario aplikasi telah melalui pengujian otomatis atau uji keamanan.
