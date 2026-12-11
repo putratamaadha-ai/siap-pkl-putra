@@ -5,13 +5,13 @@ Dinas Perumahan dan Kawasan Permukiman Kota Samarinda (Disperkim).
 
 SIAP PKL merupakan aplikasi berbasis web untuk membantu proses pendaftaran Praktik Kerja Lapangan (PKL). Peserta dapat melihat bidang yang tersedia, mengisi pengajuan, mengelola anggota kelompok, mengunggah berkas persyaratan, dan memantau status pengajuan. Petugas instansi dapat mengelola pengajuan, verifikasi berkas, bidang, dan kuota sesuai hak akses.
 
-## Peran pengguna
+## Peran Pengguna
 
 - **Peserta** — masuk menggunakan akun Google, mengisi pendaftaran, mengelola anggota kelompok dan berkas, serta melihat status pengajuan.
 - **Admin Instansi** — mengelola dan memeriksa pengajuan, memperbarui status penerimaan, memindahkan peserta antarbidang, serta memverifikasi berkas.
 - **Super Admin** — memiliki akses administrasi tambahan untuk mengelola bidang dan akun internal serta melihat dashboard administrasi.
 
-## Fitur aplikasi
+## Fitur Aplikasi
 
 - Login Google untuk peserta.
 - Login internal menggunakan username dan password untuk Admin Instansi dan Super Admin.
@@ -30,7 +30,7 @@ SIAP PKL merupakan aplikasi berbasis web untuk membantu proses pendaftaran Prakt
 
 - PHP 8.3+
 - Laravel 13
-- MySQL (atau database lain yang didukung dan dikonfigurasi pada Laravel)
+- MySQL
 - Laravel Socialite untuk autentikasi Google
 - Blade
 - Tailwind CSS
@@ -44,44 +44,42 @@ Pastikan perangkat sudah memiliki:
 
 - PHP 8.3 atau versi yang sesuai dengan `composer.json`.
 - Composer.
-- MySQL dan server database lokal, jika menggunakan MySQL.
+- MySQL dan server database lokal.
 - Node.js dan NPM.
 - Git.
 
-## Instalasi dan menjalankan aplikasi
+## Instalasi dan Menjalankan Aplikasi
 
-### 1. Clone repository
+### 1. Clone Repository
 
 ```bash
-git clone https://github.com/USERNAME/REPOSITORY.git
-cd REPOSITORY
+git clone https://github.com/putratamaadha-ai/siap-pkl-putra.git
+cd siap-pkl-putra
 ```
 
-Ganti `USERNAME/REPOSITORY` dengan alamat repository GitHub project.
-
-### 2. Instal dependensi PHP
+### 2. Instal Dependensi PHP
 
 ```bash
 composer install
 ```
 
-### 3. Siapkan file environment
+### 3. Siapkan File Environment
 
 Salin `.env.example` menjadi `.env`.
 
-Windows Command Prompt:
+**Windows Command Prompt:**
 
 ```cmd
 copy .env.example .env
 ```
 
-macOS/Linux/Git Bash:
+**macOS/Linux/Git Bash:**
 
 ```bash
 cp .env.example .env
 ```
 
-### 4. Konfigurasi database
+### 4. Konfigurasi Database
 
 Buat database dengan nama `siap_pkl` melalui MySQL, kemudian sesuaikan konfigurasi database di file `.env`.
 
@@ -98,7 +96,7 @@ DB_PASSWORD=
 
 Sesuaikan `DB_USERNAME` dan `DB_PASSWORD` dengan konfigurasi MySQL di komputer masing-masing.
 
-### 5. Buat application key
+### 5. Buat Application Key
 
 ```bash
 php artisan key:generate
@@ -111,33 +109,44 @@ Login Google peserta menggunakan Laravel Socialite. Buat kredensial OAuth pada G
 ```env
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
-GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
+GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/auth/google/callback
 ```
 
-Pastikan alamat callback tersebut juga didaftarkan pada konfigurasi OAuth Google. Jangan memasukkan Client ID rahasia, Client Secret, atau kredensial lain ke repository publik.
+Pastikan alamat callback tersebut juga didaftarkan pada konfigurasi OAuth Google. Jangan memasukkan Client Secret atau kredensial rahasia lainnya ke repository publik.
 
-### 7. Jalankan migration dan seeder
+### 7. Jalankan Migration dan Seeder
+
+Sebelum menjalankan seeder, isi password awal akun internal pada file `.env`:
+
+```env
+SUPER_ADMIN_PASSWORD=
+ADMIN_PASSWORD=
+```
+
+Isi kedua variabel tersebut dengan password awal yang kuat. Jangan membagikan password atau memasukkannya ke repository GitHub.
+
+Setelah konfigurasi selesai, jalankan:
 
 ```bash
 php artisan migrate --seed
 ```
 
-Perintah tersebut membuat tabel database dan menjalankan data awal aplikasi. Tinjau konfigurasi seeder dan akun internal sebelum menggunakan aplikasi di lingkungan selain pengembangan lokal.
+Perintah tersebut membuat tabel database dan menjalankan data awal aplikasi. Akun yang sudah tersedia di database tidak akan dibuat ulang atau ditimpa oleh seeder.
 
-### 8. Buat symbolic link untuk berkas unggahan
+### 8. Buat Symbolic Link untuk Berkas Unggahan
 
 ```bash
 php artisan storage:link
 ```
 
-### 9. Instal dan build aset frontend
+### 9. Instal dan Build Aset Frontend
 
 ```bash
 npm install
 npm run build
 ```
 
-### 10. Jalankan aplikasi
+### 10. Jalankan Aplikasi
 
 ```bash
 php artisan serve
@@ -155,9 +164,9 @@ Untuk pengembangan frontend, jalankan Vite pada terminal terpisah:
 npm run dev
 ```
 
-## Struktur direktori utama
+## Struktur Direktori Utama
 
-| Direktori / file | Keterangan |
+| Direktori / File | Keterangan |
 |---|---|
 | `app/Models` | Model dan relasi data aplikasi. |
 | `app/Http/Controllers` | Logika proses aplikasi. |
@@ -169,7 +178,7 @@ npm run dev
 | `config` | Konfigurasi aplikasi dan layanan. |
 | `public` | Aset publik dan entry point aplikasi. |
 
-## Keamanan konfigurasi
+## Keamanan Konfigurasi
 
 - Jangan mengunggah file `.env` ke GitHub.
 - Jangan mengunggah password, API key, OAuth Client Secret, token, atau data pribadi peserta.
@@ -177,7 +186,7 @@ npm run dev
 - Jangan menggunakan kredensial pengembangan pada server publik.
 - Pastikan akun internal dan konfigurasi autentikasi sudah ditinjau sebelum aplikasi digunakan di lingkungan produksi.
 
-## Batasan aplikasi
+## Batasan Aplikasi
 
 Aplikasi ini berfokus pada proses pendaftaran sampai penerimaan PKL di Disperkim Kota Samarinda. Fitur absensi, jurnal harian, penilaian, pembayaran, dan administrasi internal lain di luar proses pendaftaran tidak termasuk dalam cakupan project.
 
