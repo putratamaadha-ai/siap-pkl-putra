@@ -1,70 +1,63 @@
 # SIAP PKL
 
-Aplikasi web **SIAP PKL** untuk mendukung proses pengajuan Praktik Kerja Lapangan (PKL) di **Dinas Perumahan dan Kawasan Permukiman (Disperkim) Kota Samarinda**. Aplikasi ini menyediakan alur pendaftaran peserta, pengelolaan bidang dan kuota, pemeriksaan berkas, serta pemantauan status pengajuan berdasarkan hak akses pengguna.
+**Sistem Informasi Administrasi dan Pendaftaran Praktik Kerja Lapangan**  
+Dinas Perumahan dan Kawasan Permukiman Kota Samarinda (Disperkim).
 
-## Fitur Utama
+SIAP PKL merupakan aplikasi berbasis web untuk membantu proses pendaftaran Praktik Kerja Lapangan (PKL). Peserta dapat melihat bidang yang tersedia, mengisi pengajuan, mengelola anggota kelompok, mengunggah berkas persyaratan, dan memantau status pengajuan. Petugas instansi dapat mengelola pengajuan, verifikasi berkas, bidang, dan kuota sesuai hak akses.
 
-### Peserta
-- Masuk menggunakan akun Google.
-- Melihat dashboard dan status pengajuan PKL.
-- Mengisi dan memperbarui data pengajuan, termasuk asal sekolah/kampus, jurusan, nomor HP, bidang tujuan, serta periode PKL.
-- Menambahkan, memperbarui, dan menghapus anggota kelompok.
-- Mengunggah, memperbarui, dan menghapus berkas persyaratan selama pengajuan masih dapat diubah.
-- Melihat hasil pemeriksaan berkas dan status pengajuan.
+## Peran pengguna
 
-### Admin Instansi
-- Melihat daftar pengajuan peserta dan ringkasan status pengajuan.
-- Memeriksa berkas peserta dan memberikan status verifikasi.
-- Mengubah status pengajuan menjadi menunggu, diterima, atau ditolak.
-- Memindahkan pengajuan ke bidang lain sesuai ketersediaan kuota.
-- Melihat informasi bidang dan penggunaan kuota.
+- **Peserta** — masuk menggunakan akun Google, mengisi pendaftaran, mengelola anggota kelompok dan berkas, serta melihat status pengajuan.
+- **Admin Instansi** — mengelola dan memeriksa pengajuan, memperbarui status penerimaan, memindahkan peserta antarbidang, serta memverifikasi berkas.
+- **Super Admin** — memiliki akses administrasi tambahan untuk mengelola bidang dan akun internal serta melihat dashboard administrasi.
 
-### Super Admin
-- Melihat ringkasan data bidang dan pendaftaran.
-- Mengelola akun internal dan peran pengguna.
-- Menambah, mengubah, dan menghapus bidang PKL.
-- Mengatur kuota serta status aktif bidang.
-- Melihat riwayat aktivitas/audit log yang tersedia pada dashboard.
+## Fitur aplikasi
 
-## Hak Akses Pengguna
-
-| Peran | Hak akses utama |
-|---|---|
-| `peserta` | Mengelola pengajuan PKL miliknya, anggota kelompok, dan berkas persyaratan. |
-| `admin_instansi` | Memeriksa pengajuan, memverifikasi berkas, mengubah status, dan mengelola penempatan bidang melalui dashboard admin. |
-| `super_admin` | Mengelola akun internal, bidang PKL, kuota, serta melakukan fungsi administrasi pengajuan yang diberikan aplikasi. |
-
-Akses halaman dibatasi menggunakan middleware `role` dan status akun aktif (`is_active`).
+- Login Google untuk peserta.
+- Login internal menggunakan username dan password untuk Admin Instansi dan Super Admin.
+- Pembatasan akses berdasarkan role pengguna.
+- Melihat dan memilih bidang PKL.
+- Mengisi data pendaftaran dan tanggal PKL.
+- Menambahkan anggota kelompok.
+- Mengunggah, memperbarui, dan menghapus berkas pendaftaran.
+- Melihat dashboard peserta dan riwayat/status pengajuan.
+- Pengelolaan status pendaftaran dan pemindahan peserta antarbidang.
+- Verifikasi berkas peserta.
+- Pengelolaan bidang dan akun internal oleh Super Admin.
+- Pencatatan riwayat aktivitas administrasi melalui audit log dan riwayat akun.
 
 ## Teknologi
 
-- **PHP** ^8.3
-- **Laravel** ^13.17
-- **Laravel Socialite** ^5.33 untuk autentikasi Google
-- **SQLite** sebagai konfigurasi database bawaan pada `.env.example` (dapat disesuaikan)
-- **Vite** untuk proses aset frontend
-- **Tailwind CSS** ^4
-- **Node.js dan npm** untuk dependensi frontend
+- PHP 8.3+
+- Laravel 13
+- MySQL (atau database lain yang didukung dan dikonfigurasi pada Laravel)
+- Laravel Socialite untuk autentikasi Google
+- Blade
+- Tailwind CSS
+- Vite
+- Node.js dan NPM
+- Git dan GitHub
 
 ## Persyaratan
 
 Pastikan perangkat sudah memiliki:
 
-- PHP 8.3 atau versi yang sesuai dengan persyaratan project.
+- PHP 8.3 atau versi yang sesuai dengan `composer.json`.
 - Composer.
-- Node.js dan npm.
-- Ekstensi PHP yang dibutuhkan Laravel dan driver database yang dipilih.
+- MySQL dan server database lokal, jika menggunakan MySQL.
+- Node.js dan NPM.
+- Git.
 
-## Instalasi dan Menjalankan Project
+## Instalasi dan menjalankan aplikasi
 
 ### 1. Clone repository
 
 ```bash
-git clone <URL-REPOSITORY>
-cd siap-pkl
+git clone https://github.com/USERNAME/REPOSITORY.git
+cd REPOSITORY
 ```
 
-Jika project diperoleh dalam bentuk ZIP, ekstrak ZIP lalu buka terminal pada folder project.
+Ganti `USERNAME/REPOSITORY` dengan alamat repository GitHub project.
 
 ### 2. Instal dependensi PHP
 
@@ -76,35 +69,34 @@ composer install
 
 Salin `.env.example` menjadi `.env`.
 
-Windows PowerShell:
+Windows Command Prompt:
 
-```powershell
-Copy-Item .env.example .env
+```cmd
+copy .env.example .env
 ```
 
-Linux/macOS:
+macOS/Linux/Git Bash:
 
 ```bash
 cp .env.example .env
 ```
 
-### 4. Atur database
+### 4. Konfigurasi database
 
-Konfigurasi bawaan `.env.example` menggunakan SQLite (`DB_CONNECTION=sqlite`). Buat file database jika belum tersedia:
+Buat database dengan nama `siap_pkl` melalui MySQL, kemudian sesuaikan konfigurasi database di file `.env`.
 
-Windows PowerShell:
+Contoh konfigurasi MySQL untuk server lokal:
 
-```powershell
-New-Item -ItemType File -Force database/database.sqlite
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=siap_pkl
+DB_USERNAME=root
+DB_PASSWORD=
 ```
 
-Linux/macOS:
-
-```bash
-touch database/database.sqlite
-```
-
-Jika menggunakan MySQL atau database lain, ubah konfigurasi `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` pada `.env` sesuai pengaturan database lokal.
+Sesuaikan `DB_USERNAME` dan `DB_PASSWORD` dengan konfigurasi MySQL di komputer masing-masing.
 
 ### 5. Buat application key
 
@@ -112,35 +104,40 @@ Jika menggunakan MySQL atau database lain, ubah konfigurasi `DB_CONNECTION`, `DB
 php artisan key:generate
 ```
 
-### 6. Jalankan migration dan seeder
+### 6. Konfigurasi Google OAuth
+
+Login Google peserta menggunakan Laravel Socialite. Buat kredensial OAuth pada Google Cloud Console, lalu isi nilai berikut di file `.env`:
+
+```env
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
+```
+
+Pastikan alamat callback tersebut juga didaftarkan pada konfigurasi OAuth Google. Jangan memasukkan Client ID rahasia, Client Secret, atau kredensial lain ke repository publik.
+
+### 7. Jalankan migration dan seeder
 
 ```bash
 php artisan migrate --seed
 ```
 
-Seeder bawaan membuat dua akun internal awal berikut. **Ganti password setelah login pertama dan jangan gunakan kredensial contoh ini pada server publik.**
+Perintah tersebut membuat tabel database dan menjalankan data awal aplikasi. Tinjau konfigurasi seeder dan akun internal sebelum menggunakan aplikasi di lingkungan selain pengembangan lokal.
 
-| Peran | Username | Password awal |
-|---|---|---|
-| Super Admin | `superadmin` | `password123` |
-| Admin Instansi | `admin` | `password123` |
-
-### 7. Buat symbolic link untuk berkas unggahan
+### 8. Buat symbolic link untuk berkas unggahan
 
 ```bash
 php artisan storage:link
 ```
 
-Berkas pendaftaran disimpan pada disk `public` di direktori `storage/app/public/berkas-pendaftaran`.
-
-### 8. Instal dependensi frontend dan build aset
+### 9. Instal dan build aset frontend
 
 ```bash
 npm install
 npm run build
 ```
 
-### 9. Jalankan aplikasi
+### 10. Jalankan aplikasi
 
 ```bash
 php artisan serve
@@ -158,98 +155,32 @@ Untuk pengembangan frontend, jalankan Vite pada terminal terpisah:
 npm run dev
 ```
 
-## Konfigurasi Login Google
+## Struktur direktori utama
 
-Fitur login peserta menggunakan Google OAuth melalui Laravel Socialite. Untuk mengaktifkannya:
-
-1. Siapkan OAuth Client ID dan Client Secret dari Google Cloud Console.
-2. Tambahkan konfigurasi berikut ke file `.env`:
-
-```env
-GOOGLE_CLIENT_ID=isi_client_id
-GOOGLE_CLIENT_SECRET=isi_client_secret
-GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/auth/google/callback
-```
-
-3. Pastikan alamat callback yang didaftarkan di Google Cloud Console sama dengan `GOOGLE_REDIRECT_URI`.
-4. Bersihkan cache konfigurasi setelah mengubah `.env`:
-
-```bash
-php artisan config:clear
-```
-
-Akun Google yang belum terdaftar akan dibuat sebagai pengguna dengan peran `peserta` oleh alur callback aplikasi. Pastikan konfigurasi OAuth dan kebijakan akun disesuaikan sebelum aplikasi dipublikasikan.
-
-## Struktur Direktori Penting
-
-```text
-siap-pkl/
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/       # Logika autentikasi, peserta, admin, dan super admin
-│   │   └── Middleware/        # Pemeriksaan hak akses berdasarkan peran
-│   └── Models/                # Model User, Pendaftaran, Bidang, Berkas, dan lainnya
-├── bootstrap/                 # Bootstrap aplikasi dan pendaftaran middleware
-├── config/                    # Konfigurasi aplikasi dan layanan pihak ketiga
-├── database/
-│   ├── migrations/            # Struktur tabel database
-│   └── seeders/               # Data awal aplikasi
-├── public/                    # Entry point dan aset publik
-├── resources/
-│   ├── css/                   # Sumber stylesheet
-│   ├── js/                    # Sumber JavaScript
-│   └── views/                 # Tampilan Blade
-├── routes/
-│   └── web.php                # Definisi route aplikasi
-├── storage/                   # Penyimpanan file dan log aplikasi
-├── .env.example               # Contoh konfigurasi environment
-├── artisan
-├── composer.json
-└── package.json
-```
-
-## Tabel Database Utama
-
-| Tabel | Keterangan |
+| Direktori / file | Keterangan |
 |---|---|
-| `users` | Data akun, username/email, peran, dan status aktif. |
-| `bidangs` | Data bidang PKL, deskripsi, kuota, dan status aktif. |
-| `pendaftarans` | Data pengajuan PKL peserta dan status pengajuan. |
-| `anggota_kelompoks` | Data anggota kelompok pada pengajuan peserta. |
-| `berkas_pendaftarans` | Data file persyaratan dan status verifikasinya. |
-| `admin_histories` | Riwayat tindakan administrasi akun. |
-| `audit_logs` | Catatan aktivitas pengguna pada aplikasi. |
+| `app/Models` | Model dan relasi data aplikasi. |
+| `app/Http/Controllers` | Logika proses aplikasi. |
+| `app/Http/Middleware` | Middleware, termasuk pemeriksaan role. |
+| `resources/views` | Tampilan halaman berbasis Blade. |
+| `routes/web.php` | Definisi route aplikasi. |
+| `database/migrations` | Struktur tabel database. |
+| `database/seeders` | Data awal aplikasi. |
+| `config` | Konfigurasi aplikasi dan layanan. |
+| `public` | Aset publik dan entry point aplikasi. |
 
-## Perintah Artisan yang Berguna
+## Keamanan konfigurasi
 
-```bash
-# Melihat daftar route
-php artisan route:list
+- Jangan mengunggah file `.env` ke GitHub.
+- Jangan mengunggah password, API key, OAuth Client Secret, token, atau data pribadi peserta.
+- Gunakan `.env.example` sebagai contoh konfigurasi tanpa nilai rahasia.
+- Jangan menggunakan kredensial pengembangan pada server publik.
+- Pastikan akun internal dan konfigurasi autentikasi sudah ditinjau sebelum aplikasi digunakan di lingkungan produksi.
 
-# Menjalankan migration
-php artisan migrate
+## Batasan aplikasi
 
-# Menjalankan seeder
-php artisan db:seed
+Aplikasi ini berfokus pada proses pendaftaran sampai penerimaan PKL di Disperkim Kota Samarinda. Fitur absensi, jurnal harian, penilaian, pembayaran, dan administrasi internal lain di luar proses pendaftaran tidak termasuk dalam cakupan project.
 
-# Menghapus cache konfigurasi
-php artisan config:clear
+---
 
-# Menghapus cache aplikasi
-php artisan cache:clear
-```
-
-> **Perhatian:** `php artisan migrate:fresh --seed` akan menghapus seluruh tabel beserta data yang ada, lalu membuat ulang database. Gunakan hanya pada lingkungan pengembangan jika memang ingin mengulang database dari awal.
-
-## Catatan Keamanan
-
-- Jangan mengunggah file `.env` ke repository publik.
-- Jangan membagikan `APP_KEY`, kredensial database, Google Client Secret, atau password akun.
-- Pastikan `.env` tercantum dalam `.gitignore`.
-- Ganti password akun bawaan secepatnya dan gunakan akun dengan hak akses seperlunya.
-- Atur `APP_DEBUG=false` pada lingkungan produksi.
-- Pastikan direktori penyimpanan berkas dan izin akses server dikonfigurasi dengan benar.
-
-## Status Pengembangan
-
-README ini disusun berdasarkan struktur kode, route, model, migration, seeder, dan konfigurasi yang terdapat pada arsip project yang diperiksa. Fitur yang dijelaskan adalah fitur yang tampak dari implementasi saat pemeriksaan; README ini bukan pernyataan bahwa seluruh skenario aplikasi telah melalui pengujian otomatis atau uji keamanan.
+**SIAP PKL — Dinas Perumahan dan Kawasan Permukiman Kota Samarinda**
