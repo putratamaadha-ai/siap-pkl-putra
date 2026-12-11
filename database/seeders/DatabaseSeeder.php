@@ -6,38 +6,46 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::updateOrCreate(
-            ['username' => 'superadmin'],
+        $accounts = [
             [
+                'username' => 'superadmin',
                 'name' => 'Super Admin SIAP PKL',
                 'email' => 'superadmin@siappkl.local',
-                'password' => Hash::make('password123'),
                 'role' => 'super_admin',
-                'is_active' => true,
-            ]
-        );
-
-        User::updateOrCreate(
-            ['username' => 'admin'],
+            ],
             [
+                'username' => 'admin',
                 'name' => 'Admin Instansi',
                 'email' => 'admin@siappkl.local',
-                'password' => Hash::make('password123'),
                 'role' => 'admin_instansi',
-                'is_active' => true,
-            ]
-        );
+            ],
+        ];
+
+        foreach ($accounts as $account) {
+            if (!User::where('username', $account['username'])->exists()) {
+                $password = $account['username'] === 'superadmin'
+                    ? config('services.seed_accounts.super_admin_password')
+                    : config('services.seed_accounts.admin_password');
+
+                if (empty($password)) {
+                    throw new RuntimeException(
+                        'Password akun seeder belum diatur di file .env.'
+                    );
+                }
+
+                $account['password'] = Hash::make($password);
+                $account['is_active'] = true;
+
+                User::create($account);
+            }
+        }
     }
 }

@@ -1,3 +1,4 @@
+
 <?php
 
 return [
@@ -40,4 +41,10 @@ return [
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'redirect' => env('GOOGLE_REDIRECT_URI', '/auth/google/callback'),
     ],
+
+    'seed_accounts' => [
+        'super_admin_password' => env('SUPER_ADMIN_PASSWORD'),
+        'admin_password' => env('ADMIN_PASSWORD'),
+    ],
+
 ];
