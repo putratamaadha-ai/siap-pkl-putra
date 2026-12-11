@@ -22,8 +22,7 @@ Route::post('/logout', [InternalAuthController::class, 'logout'])->middleware('a
 
 Route::middleware(['auth', 'role:peserta'])->group(function () {
     Route::get('/peserta/dashboard', function () {
-        $user = auth()->user();
-        $pendaftaran = Pendaftaran::with(['bidang', 'anggotaKelompoks', 'berkasPendaftarans'])
+        $user = auth()->user();$pendaftaran = Pendaftaran::with(['bidang', 'anggotaKelompoks', 'berkasPendaftarans'])
             ->where('user_id', $user->id)
             ->latest()
             ->first();
@@ -39,12 +38,20 @@ Route::middleware(['auth', 'role:peserta'])->group(function () {
         ->name('peserta.pendaftaran.create');
     Route::post('/peserta/pendaftaran', [PesertaPendaftaranController::class, 'store'])
         ->name('peserta.pendaftaran.store');
+    Route::patch('/peserta/pendaftaran/{pendaftaran}', [PesertaPendaftaranController::class, 'update'])
+        ->name('peserta.pendaftaran.update');
 
     Route::post('/peserta/berkas', [PesertaBerkasController::class, 'store'])
         ->name('peserta.berkas.store');
+    Route::patch('/peserta/berkas/{berkas}', [PesertaBerkasController::class, 'update'])
+        ->name('peserta.berkas.update');
+    Route::delete('/peserta/berkas/{berkas}', [PesertaBerkasController::class, 'destroy'])
+        ->name('peserta.berkas.destroy');
 
     Route::post('/peserta/anggota-kelompok', [PesertaAnggotaKelompokController::class, 'store'])
         ->name('peserta.anggota.store');
+    Route::patch('/peserta/anggota-kelompok/{anggotaKelompok}', [PesertaAnggotaKelompokController::class, 'update'])
+        ->name('peserta.anggota.update');
     Route::delete('/peserta/anggota-kelompok/{anggotaKelompok}', [PesertaAnggotaKelompokController::class, 'destroy'])
         ->name('peserta.anggota.destroy');
 });
@@ -52,8 +59,13 @@ Route::middleware(['auth', 'role:peserta'])->group(function () {
 Route::middleware(['auth', 'role:admin_instansi'])->group(function () {
     Route::get('/admin/dashboard', [AdminPendaftaranController::class, 'index'])
         ->name('admin.dashboard');
+});
+
+Route::middleware(['auth', 'role:admin_instansi,super_admin'])->group(function () {
     Route::patch('/admin/pendaftaran/{pendaftaran}/status', [AdminPendaftaranController::class, 'updateStatus'])
         ->name('admin.pendaftaran.status');
+    Route::patch('/admin/pendaftaran/{pendaftaran}/bidang', [AdminPendaftaranController::class, 'moveBidang'])
+        ->name('admin.pendaftaran.bidang');
     Route::patch('/admin/berkas/{berkas}/verifikasi', [AdminPendaftaranController::class, 'verifyBerkas'])
         ->name('admin.berkas.verifikasi');
 });
@@ -61,6 +73,10 @@ Route::middleware(['auth', 'role:admin_instansi'])->group(function () {
 Route::middleware(['auth', 'role:super_admin'])->group(function () {
     Route::get('/super-admin/dashboard', [SuperAdminBidangController::class, 'index'])
         ->name('super-admin.dashboard');
+    Route::post('/super-admin/akun-internal', [SuperAdminBidangController::class, 'storeAdmin'])
+        ->name('super-admin.akun.store');
+    Route::patch('/super-admin/akun-internal/{account}/role', [SuperAdminBidangController::class, 'updateRole'])
+        ->name('super-admin.akun.role');
     Route::post('/super-admin/bidang', [SuperAdminBidangController::class, 'store'])
         ->name('super-admin.bidang.store');
     Route::patch('/super-admin/bidang/{bidang}', [SuperAdminBidangController::class, 'update'])
